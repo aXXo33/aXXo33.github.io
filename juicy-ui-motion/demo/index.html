@@ -6,6 +6,7 @@
     <title>Juicy UI Motion 2 - WebGL demo</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+    <style>html, body { background: #14121f; overflow: hidden } #unity-build-title { color: #c9c2e0 }</style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -103,9 +104,16 @@
 
 
       } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "1280px";
-        canvas.style.height = "720px";
+        // Desktop style: the canvas fits the browser window at 16:9 (at most 1280x720), leaving room for the 38 px footer,
+        // and follows window resizes, so a narrow window no longer cuts it off or scrolls sideways.
+        function fitCanvas() {
+          var w = Math.min(1280, window.innerWidth - 16, (window.innerHeight - 38 - 16) * 16 / 9);
+          w = Math.max(320, Math.floor(w));
+          canvas.style.width = w + "px";
+          canvas.style.height = Math.floor(w * 9 / 16) + "px";
+        }
+        fitCanvas();
+        window.addEventListener("resize", fitCanvas);
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
